@@ -24,10 +24,10 @@ jobs:
         enable-cache: true
     
     - name: Set up Python ${{ matrix.python-version }}
-      run: uv python install ${{ matrix.python-version }}
+      run: uv venv --python ${{ matrix.python-version }}
     
     - name: Install dependencies
-      run: uv pip install --system pytest
+      run: uv pip install pytest
     
     - name: Run tests
-      run: uv run --python ${{ matrix.python-version }} pytest test_pywarpdir.py -v
+      run: uv run pytest test_pywarpdir.py -v
