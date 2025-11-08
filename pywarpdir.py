@@ -21,7 +21,12 @@ class WarpDir:
     def __init__(self, config_path: Optional[Path] = None):
         """Initialize WarpDir with a config file path."""
         if config_path is None:
-            self.config_path = Path.home() / ".pywarpdir.json"
+            # Check for environment variable override (useful for testing)
+            config_env = os.environ.get('PYWARPDIR_CONFIG')
+            if config_env:
+                self.config_path = Path(config_env)
+            else:
+                self.config_path = Path.home() / ".pywarpdir.json"
         else:
             self.config_path = config_path
         self.warppoints = self._load_warppoints()
